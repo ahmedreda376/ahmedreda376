@@ -28,54 +28,82 @@ jobs:
               return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><defs>{defs}</defs><style>text{{{F}}}{css}</style>{body}</svg>'
 
           def terminal():
-              w, h = 900, 440
-              L = [('p', 'git clone https://github.com/ahmedreda376/about-me.git'),
-                   ('o', "Cloning into 'about-me'... done."),
-                   ('p', 'cd about-me && git log --oneline'),
-                   ('l', ('a1f3c9d', '(HEAD -> main)', 'Ahmed Reda | Flutter Developer from Egypt')),
-                   ('l', ('b2e4d8a', '', '1 year of hands-on Flutter experience')),
-                   ('l', ('c7d5e7f', '', 'Studied 5 years at I-Tech school')),
-                   ('l', ('d4e6f1b', '', 'Flutter • Dart & OOP')),
-                   ('l', ('e5f7a2c', '', 'State Management: BLoC/Cubit & Provider')),
-                   ('l', ('f6a8b3d', '', 'REST APIs: HTTP / Dio')),
-                   ('l', ('a7b9c4e', '', 'Local Storage: Hive / Shared Preferences')),
-                   ('l', ('b8c0d5f', '', 'Clean Architecture')),
-                   ('l', ('c9d1e6a', '', 'Database: Firebase / Supabase')),
-                   ('p', 'git status'),
-                   ('o', 'On branch main - Always learning. Always building.'),
-                   ('g', 'nothing to commit, working tree clean')]
-              T = len(L) * 0.8 + 6
-              clips = ''; txt = ''
-              for i, (k, t) in enumerate(L):
-                  y = 70 + i * 24
-                  if k == 'p':
-                      n = len(t) + 2
-                      inner = f'<tspan fill="#3ecf8e">$ </tspan><tspan fill="#00d2ff">{esc(t)}</tspan>'
-                  elif k == 'o':
-                      n = len(t)
-                      inner = f'<tspan fill="#8b949e">{esc(t)}</tspan>'
-                  elif k == 'g':
-                      n = len(t)
-                      inner = f'<tspan fill="#3ecf8e">{esc(t)}</tspan>'
+              CW, LH, Y0, SP, EPS = 8.4, 22, 72, 0.055, 0.001
+              G, CY, YL, RD, WH = '#3ecf8e', '#00d2ff', '#f7b801', '#ff6b9d', '#e6edf3'
+              def log(h, m, head=False):
+                  s = [(h + ' ', YL)]
+                  if head:
+                      s += [('(', YL), ('HEAD -> ', CY), ('main', G), (', ', YL), ('origin/main', RD), (') ', YL)]
+                  return ('out', s + [(m, WH)], 0.2)
+              L = [
+                  ('cmd', 'git clone https://github.com/ahmedreda376/about-me.git', 0.5),
+                  ('out', [("Cloning into 'about-me'...", WH)], 0.6),
+                  ('out', [('remote: Enumerating objects: 42, done.', WH)], 0.4),
+                  ('out', [('Receiving objects: 100% (42/42), done.', WH)], 0.6),
+                  ('cmd', 'cd about-me', 0.5),
+                  ('cmd', 'git log --oneline', 0.5),
+                  log('a1f3c9d', 'Ahmed Reda | Flutter Developer from Egypt', True),
+                  log('b2e4d8a', '1 year of hands-on Flutter experience'),
+                  log('c7d5e7f', 'Studied 5 years at I-Tech school'),
+                  log('d4e6f1b', 'Flutter • Dart & OOP'),
+                  log('e5f7a2c', 'State Management: BLoC/Cubit & Provider'),
+                  log('f6a8b3d', 'REST APIs: HTTP / Dio'),
+                  log('a7b9c4e', 'Local Storage: Hive / Shared Preferences'),
+                  log('b8c0d5f', 'Clean Architecture'),
+                  log('c9d1e6a', 'Database: Firebase / Supabase'),
+                  ('cmd', 'git status', 0.5),
+                  ('out', [('On branch main', WH)], 0.2),
+                  ('out', [("Your branch is up to date with 'origin/main'.", WH)], 0.3),
+                  ('out', [('nothing to commit, working tree clean', G)], 0.6),
+                  ('cmd', '', 0),
+              ]
+              cur = []
+              def kf(tt, x, y): cur.append((tt, x, y))
+              def jump(tt, x, y):
+                  if cur: kf(tt - EPS, cur[-1][1], cur[-1][2])
+                  kf(tt, x, y)
+              items = []; t = 0.6; P = 2 * CW
+              kf(0, 30 + P, Y0 - 14)
+              for i, it in enumerate(L):
+                  y = Y0 + i * LH
+                  if it[0] == 'cmd':
+                      txt = it[1]; ts = t + 0.45; te = ts + len(txt) * SP
+                      jump(t, 30 + P, y - 14); kf(ts, 30 + P, y - 14); kf(te, 30 + P + len(txt) * CW, y - 14)
+                      items.append(('cmd', y, [('$ ', G), (txt, CY)], t, ts, te, P + 4, (2 + len(txt)) * CW + 8))
+                      t = te + 0.35 + it[2]
                   else:
-                      hs, hd, msg = t
-                      n = len(hs) + 1 + (len(hd) + 1 if hd else 0) + len(msg)
-                      inner = f'<tspan fill="#f7b801">{hs} </tspan>'
-                      if hd:
-                          inner += f'<tspan fill="#00d2ff">{esc(hd)} </tspan>'
-                      inner += f'<tspan fill="#e6edf3">{esc(msg)}</tspan>'
-                  W = n * 8.8 + 12
-                  a = i * 0.8 / T; b = a + 0.7 / T
-                  clips += f'<clipPath id="c{i}"><rect x="30" y="{y-18}" height="26" width="0"><animate attributeName="width" values="0;0;{W:.0f};{W:.0f};0" keyTimes="0;{a:.4f};{b:.4f};0.94;1" dur="{T:.1f}s" repeatCount="indefinite"/></rect></clipPath>'
-                  txt += f'<text x="30" y="{y}" clip-path="url(#c{i})" fill="#e6edf3" font-size="14" style="{M}" xml:space="preserve">{inner}</text>'
-              cy = 70 + len(L) * 24 - 14
+                      segs = it[1]; n = sum(len(s) for s, _ in segs)
+                      jump(t, 30, y + LH - 14)
+                      items.append(('out', y, segs, t, 0, 0, 0, n * CW + 8))
+                      t += it[2]
+              T = t + 5.0; H = T - 0.4
+              jump(H, 30 + P, Y0 - 14); kf(T, 30 + P, Y0 - 14)
+              def kt(v): return f'{min(max(v / T, 0), 1):.5f}'
+              clips = ''; txt_svg = ''
+              for i, (kind, y, segs, a, ts, te, pw, wf) in enumerate(items):
+                  if kind == 'cmd':
+                      vals = f'0;0;{pw:.0f};{pw:.0f};{wf:.0f};{wf:.0f};0;0'
+                      kts = ';'.join(kt(v) for v in (0, a, a + EPS, ts, te, H, H + EPS, T))
+                  else:
+                      vals = f'0;0;{wf:.0f};{wf:.0f};0;0'
+                      kts = ';'.join(kt(v) for v in (0, a, a + EPS, H, H + EPS, T))
+                  clips += f'<clipPath id="c{i}"><rect x="30" y="{y-16}" height="22" width="0"><animate attributeName="width" values="{vals}" keyTimes="{kts}" dur="{T:.1f}s" repeatCount="indefinite"/></rect></clipPath>'
+                  inner = ''.join(f'<tspan fill="{c}">{esc(s)}</tspan>' for s, c in segs)
+                  txt_svg += f'<text x="30" y="{y}" clip-path="url(#c{i})" fill="{WH}" font-size="14" style="{M}" xml:space="preserve">{inner}</text>'
+              ck = ';'.join(kt(tt) for tt, _, _ in cur)
+              cx = ';'.join(f'{x:.1f}' for _, x, _ in cur)
+              cy = ';'.join(f'{y:.1f}' for _, _, y in cur)
+              h = Y0 + len(L) * LH + 14
+              cursor = (f'<rect x="{30+P}" y="{Y0-14}" width="8" height="18" fill="#00d2ff">'
+                        f'<animate attributeName="x" values="{cx}" keyTimes="{ck}" dur="{T:.1f}s" repeatCount="indefinite"/>'
+                        f'<animate attributeName="y" values="{cy}" keyTimes="{ck}" dur="{T:.1f}s" repeatCount="indefinite"/>'
+                        '<animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></rect>')
               body = (f'<rect x="2" y="2" width="896" height="{h-4}" rx="14" fill="#0d1117" stroke="#00d2ff" stroke-width="2"><animate attributeName="stroke" values="#00d2ff;#7f00ff;#ff6b9d;#00d2ff" dur="6s" repeatCount="indefinite"/></rect>'
                       '<path d="M2 16a14 14 0 0 1 14-14h868a14 14 0 0 1 14 14v22H2z" fill="#161b22"/>'
                       '<circle cx="28" cy="20" r="6" fill="#ff5f56"/><circle cx="50" cy="20" r="6" fill="#ffbd2e"/><circle cx="72" cy="20" r="6" fill="#27c93f"/>'
                       f'<text x="450" y="25" text-anchor="middle" font-size="13" fill="#8b949e" style="{M}">ahmedreda376 — git — bash</text>'
-                      f'<defs>{clips}</defs>{txt}'
-                      f'<rect x="30" y="{cy}" width="10" height="18" fill="#00d2ff"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>')
-              save('terminal.svg', svg(w, h, '', '', body))
+                      f'<defs>{clips}</defs>{txt_svg}{cursor}')
+              save('terminal.svg', svg(900, h, '', '', body))
 
           def cards(fn, items, cols=2, w=900, ch=54, gap=14, fs=17):
               n = len(items); rows = math.ceil(n / cols); h = rows * (ch + gap) + gap
