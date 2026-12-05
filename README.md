@@ -45,10 +45,10 @@
 <div align="center">
 
 <a href="https://github.com/ahmedreda376">
-<img height="180" src="https://github-readme-stats.vercel.app/api?username=ahmedreda376&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github&border_radius=14" alt="GitHub stats"/>
+<img height="180" src="https://github-readme-stats-five-sandy-58.vercel.app/api?username=ahmedreda376&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github&border_radius=14" alt="GitHub stats"/>
 </a>
 <a href="https://github.com/ahmedreda376">
-<img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ahmedreda376&layout=compact&theme=tokyonight&hide_border=true&border_radius=14" alt="Most used languages"/>
+<img height="180" src="https://github-readme-stats-five-sandy-58.vercel.app/api/top-langs/?username=ahmedreda376&layout=compact&theme=tokyonight&hide_border=true&border_radius=14" alt="Most used languages"/>
 </a>
 
 <br/>
